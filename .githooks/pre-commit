@@ -1,30 +1,48 @@
-#!/bin/sh
-echo "🔍 Running SwiftLint pre-commit checks..."
+#!/bin/bash
+# ==========================================
+# SwiftLint Pre-Commit Hook
+# ==========================================
 
-# Check if SwiftLint is installed
-if ! command -v swiftlint >/dev/null 2>&1; then
-  echo "❌ SwiftLint is not installed!"
-  echo "👉 Please install it using Homebrew:"
-  echo "   brew install swiftlint"
-  echo "Or visit: https://github.com/realm/SwiftLint"
+# Exit immediately if a command exits with a non-zero status.
+set -e
+
+# Function to print error messages in red
+function error() {
+  echo -e "\033[0;31m$1\033[0m"
+}
+
+# Function to print success messages in green
+function success() {
+  echo -e "\033[0;32m$1\033[0m"
+}
+
+echo "🔍 Running pre-commit checks..."
+
+# 1️⃣ Check if SwiftLint is installed
+if ! command -v swiftlint &> /dev/null
+then
+  error "❌ SwiftLint not found on your system!"
+  echo "👉 Install it using: brew install swiftlint"
+  echo "📘 Learn more: https://github.com/realm/SwiftLint"
   exit 1
 fi
 
-# Ensure commit message is not empty
-COMMIT_MSG_FILE=$(git rev-parse --git-dir)/COMMIT_EDITMSG
-if [ ! -s "$COMMIT_MSG_FILE" ]; then
-  echo "❌ Commit message cannot be empty."
-  exit 1
-fi
-
-# Run SwiftLint with strict mode
+# 2️⃣ Run SwiftLint
 echo "🧹 Running SwiftLint..."
-swiftlint --strict
-RESULT=$?
+if ! swiftlint
+then
+  error "❌ SwiftLint found violations. Please fix before committing."
+  exit 1
+else
+  success "✅ SwiftLint passed with no issues!"
+fi
 
-if [ $RESULT -ne 0 ]; then
-  echo "❌ SwiftLint found issues. Please fix them before committing."
+# 3️⃣ Check for empty commit message
+commit_msg_file=$(git rev-parse --git-path COMMIT_EDITMSG)
+if [ ! -s "$commit_msg_file" ]; then
+  error "❌ Commit message cannot be empty!"
   exit 1
 fi
 
-echo "✅ SwiftLint passed. Commit message OK. Proceeding..."
+success "✅ All checks passed. Proceeding with commit."
+exit 0

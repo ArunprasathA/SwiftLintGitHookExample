@@ -1,0 +1,30 @@
+#!/bin/sh
+echo "🔍 Running SwiftLint pre-commit checks..."
+
+# Check if SwiftLint is installed
+if ! command -v swiftlint >/dev/null 2>&1; then
+  echo "❌ SwiftLint is not installed!"
+  echo "👉 Please install it using Homebrew:"
+  echo "   brew install swiftlint"
+  echo "Or visit: https://github.com/realm/SwiftLint"
+  exit 1
+fi
+
+# Ensure commit message is not empty
+COMMIT_MSG_FILE=$(git rev-parse --git-dir)/COMMIT_EDITMSG
+if [ ! -s "$COMMIT_MSG_FILE" ]; then
+  echo "❌ Commit message cannot be empty."
+  exit 1
+fi
+
+# Run SwiftLint with strict mode
+echo "🧹 Running SwiftLint..."
+swiftlint --strict
+RESULT=$?
+
+if [ $RESULT -ne 0 ]; then
+  echo "❌ SwiftLint found issues. Please fix them before committing."
+  exit 1
+fi
+
+echo "✅ SwiftLint passed. Commit message OK. Proceeding..."

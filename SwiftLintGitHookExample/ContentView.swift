@@ -12,6 +12,9 @@ class Test {
         var anotherUnusedVariable: Int = 42
         
     
+    
+    
+    
     var usedVariable: String = "This variable is used"
 }
 

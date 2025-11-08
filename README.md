@@ -50,7 +50,6 @@ git commit -m "Test commit"
 
 ## If SwiftLint fails, the commit is blocked until fixed.
 
-
  Install SwiftLint
  
  brew install swiftlint

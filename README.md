@@ -18,6 +18,7 @@ This iOS project demonstrates how to integrate **SwiftLint** with a **Git pre-co
 SwiftLintGitHookExample/
 ├── .githooks/
 │   └── pre-commit
+|   └── commit-msg
 ├── SwiftLintGitHookExample.xcodeproj
 ├── SwiftLintGitHookExample/
 ├── README.md
@@ -30,6 +31,7 @@ SwiftLintGitHookExample/
 Ask Team mate to run this on terminal project root
 
 cp .githooks/pre-commit .git/hooks/pre-commit
+cp .githooks/commit-msg .git/hooks/commit-msg
 
 
 ---

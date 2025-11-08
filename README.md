@@ -25,41 +25,40 @@ SwiftLintGitHookExample/
 
 ---
 
-## ⚙️ Automatic Setup
+## ⚙️  Setup
 
-The Xcode **Build Phase script** installs `.githooks/pre-commit` to `.git/hooks` automatically when you build.
+Ask Team mate to run this on terminal project root
 
-No manual setup required for teammates ✅
+cp .githooks/pre-commit .git/hooks/pre-commit
+
 
 ---
 
 ## 🧪 Try It
 
-```bash
+
 git clone https://github.com/<your-username>/SwiftLintGitHookExample.git
 cd SwiftLintGitHookExample
 
-
-Build once in Xcode → the pre-commit hook installs automatically.
+terminal ===> cp .githooks/pre-commit .git/hooks/pre-commit
 
 Then try:
 
 git add .
 git commit -m "Test commit"
 
-If SwiftLint fails, the commit is blocked until fixed.
+
+## If SwiftLint fails, the commit is blocked until fixed.
 
 
  Install SwiftLint
  
  brew install swiftlint
  
- Author
- https://github.com/ArunprasathA
+--
  
- Feel free to fork or use in your own projects!
- 
- ```bash
+## Feel free to fork or use in your own projects!
+
 git init
 git add .
 git commit -m "Initial commit with SwiftLint pre-commit hook"

@@ -102,7 +102,6 @@
 				F41F96532EBE6A2500300E53 /* Sources */,
 				F41F96542EBE6A2500300E53 /* Frameworks */,
 				F41F96552EBE6A2500300E53 /* Resources */,
-				F41F96822EBE6AF700300E53 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -231,26 +230,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		F41F96822EBE6AF700300E53 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\necho \"⚙️ Setting up Git pre-commit hook...\"\n\nHOOKS_DIR=\"${SRCROOT}/.git/hooks\"\nCUSTOM_HOOKS_DIR=\"${SRCROOT}/.githooks\"\n\nif [ -d \"$HOOKS_DIR\" ]; then\n    cp -f \"${CUSTOM_HOOKS_DIR}/pre-commit\" \"${HOOKS_DIR}/pre-commit\"\n    chmod +x \"${HOOKS_DIR}/pre-commit\"\n    echo \"✅ Git pre-commit hook installed successfully.\"\nelse\n    echo \"⚠️ .git directory not found. Skipping hook setup.\"\nfi\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F41F96532EBE6A2500300E53 /* Sources */ = {

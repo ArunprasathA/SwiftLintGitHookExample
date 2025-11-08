@@ -9,13 +9,8 @@ import SwiftUI
 
 class Test {
     var unusedVariable: String = "This variable is unused"
-        var anotherUnusedVariable: Int = 42
-        
-    
-    
-    
-    
-    var usedVariable: String = "This variable is used"
+    var anotherUnusedVariable: Int = 42
+        var usedVariable: String = "This variable is used"
 }
 
 struct ContentView: View {

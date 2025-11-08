@@ -7,7 +7,7 @@
 
 import XCTest
 
-final class SwiftLintGitHookExampleUITestsLaunchTests: XCTestCase {
+class SwiftLintGitHookUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

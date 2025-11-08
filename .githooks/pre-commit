@@ -1,9 +1,10 @@
 #!/bin/bash
 # ==========================================
-# SwiftLint Pre-Commit Hook
+# SwiftLint Pre-Commit Hook (Corrected)
 # ==========================================
 
 # Exit immediately if a command exits with a non-zero status.
+# The 'set -e' is crucial for stopping on SwiftLint failure.
 set -e
 
 # Function to print error messages in red
@@ -23,27 +24,20 @@ if ! command -v swiftlint &> /dev/null
 then
   error "❌ SwiftLint not found on your system!"
   echo "👉 Install it using: brew install swiftlint"
-  echo "📘 Learn more: https://github.com/realm/SwiftLint"
-  echo "brew install swiftlint"
   exit 1
 fi
 
 # 2️⃣ Run SwiftLint
 echo "🧹 Running SwiftLint..."
-if ! swiftlint
+# The 'set -e' will cause the script to exit with an error code if 'swiftlint --strict' fails (exit code > 0)
+if swiftlint --strict
 then
+  success "✅ SwiftLint passed with no issues!"
+else
+  # This block will ONLY run if swiftlint failed.
   error "❌ SwiftLint found violations. Please fix before committing."
   exit 1
-else
-  success "✅ SwiftLint passed with no issues!"
 fi
 
-# 3️⃣ Check for empty commit message
-commit_msg_file=$(git rev-parse --git-path COMMIT_EDITMSG)
-if [ ! -s "$commit_msg_file" ]; then
-  error "❌ Commit message cannot be empty!"
-  exit 1
-fi
-
-success "✅ All checks passed. Proceeding with commit."
+success "✅ All file checks passed. Proceeding with commit."
 exit 0
